@@ -18,6 +18,10 @@ test('parseWindow rejects reversed ranges', () => {
   assert.throws(() => parseWindow('10-9'), FilterError);
 });
 
+test('parseWindow rejects malformed windows', () => {
+  assert.throws(() => parseWindow('not-a-window'), FilterError);
+});
+
 test('chunkWindow keeps boundaries contiguous', () => {
   const chunks = chunkWindow({ fromBlock: 10, toBlock: 25 }, 5);
   assert.deepEqual(chunks, [
