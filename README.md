@@ -29,6 +29,7 @@ The default output is one JSON filter per line. Add `--json` to emit a single JS
 - The tool only builds filters; it does not perform RPC calls.
 - Topic padding assumes the abbreviated value is a left-aligned prefix. For exact 32-byte topics, supply the full value.
 - Chunk boundaries are inclusive, so adjacent chunks do not overlap.
+- Invalid input exits with status 2; successful runs exit with status 0.
 
 ## Tests
 
